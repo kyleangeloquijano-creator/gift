@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>52 Reasons Why I Love You</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+    body {
+      margin: 0;
+      background: linear-gradient(135deg, #fceabb, #f8b500);
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      color: #3a1a00;
+      overflow-x: hidden;
+      padding: 20px;
+    }
+
+    .container {
+      background: #fff3d6;
+      border-radius: 15px;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      padding: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: 700;
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: #c06c00;
+    }
+
+    #reason {
+      font-size: 1.3rem;
+      margin: 40px 0 50px;
+      min-height: 120px;
+      line-height: 1.5;
+    }
+
+    button {
+      background-color: #c06c00;
+      border: none;
+      color: white;
+      padding: 12px 30px;
+      font-size: 1.1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(192, 108, 0, 0.5);
+      transition: background-color 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #a05a00;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.9rem;
+      color: #7a4c00;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>143 Reasons Why I Love You</h1>
+    <div id="reason">Loading reasons...</div>
+    <button id="nextBtn">Show me another reason ❤️</button>
+    <footer>Made with ❤️ just for you.</footer>
+  </div>
+
+  <script>
+    const reasons = [
+      "You always make me laugh even on my worst days.",
+      "Your kindness inspires me to be a better person.",
+      "I love how you listen and truly care.",
+      "Your smile brightens up my world.",
+      "You support my dreams without hesitation.",
+      "You have the best hugs in the universe.",
+      "I admire your passion and dedication.",
+      "You make me feel safe and loved.",
+      "Your intelligence fascinates me every day.",
+      "You are my best friend and soulmate.",
+      "I love how you remember the little things.",
+      "You always know how to cheer me up.",
+      "Your cooking makes my heart (and stomach) happy.",
+      "I admire your patience and understanding.",
+      "You challenge me to grow and learn.",
+      "You’re my favorite adventure partner.",
+      "You have an amazing sense of humor.",
+      "I love how you accept me completely.",
+      "Your creativity never ceases to amaze me.",
+      "You make even ordinary moments special.",
+      "I’m grateful for your endless support.",
+      "You have a heart full of generosity.",
+      "Your presence feels like home.",
+      "You are thoughtful in everything you do.",
+      "I love how you’re always honest with me.",
+      "You inspire me to chase my dreams.",
+      "You are my sunshine on cloudy days.",
+      "Your loyalty means everything to me.",
+      "I love the way you look at me.",
+      "You make my life more colorful.",
+      "Your energy is contagious in the best way.",
+      "I appreciate your hard work and dedication.",
+      "You make me feel beautiful and valued.",
+      "I love our deep conversations.",
+      "You are my rock and my comfort.",
+      "You have a wonderful way with words.",
+      "I love how adventurous you are.",
+      "You bring out the best in me.",
+      "I cherish every moment with you.",
+      "Your hugs are my favorite place to be.",
+      "You make life so much fun.",
+      "I love your silly little quirks.",
+      "You always know how to make me smile.",
+      "Your optimism brightens my world.",
+      "I’m proud to be with you.",
+      "You’re my greatest blessing.",
+      "I love how you care for others.",
+      "You’re simply irreplaceable.",
+      "You are my forever and always.",
+      "I love sharing my life with you.",
+      "You make me believe in love.",
+      "You complete me in every way.",
+      "I love the sound of your laugh.",
+      "You make me feel like I can conquer anything.",
+      "I love how we can be completely silent together and it’s not awkward.",
+      "Your text messages always make my day.",
+      "I love the way you hold my hand.",
+      "You are the first person I want to talk to when I wake up.",
+      "You are the last person I think about before I go to sleep.",
+      "I love how you handle my bad moods with grace.",
+      "You make me feel so incredibly lucky every day.",
+      "I love the memories we’ve built together.",
+      "I love the memories we have yet to make.",
+      "You have the most beautiful eyes.",
+      "I love how passionate you get when talking about things you love.",
+      "You are my safe haven from the rest of the world.",
+      "I love how you make me feel like the only person in the room.",
+      "You are always on my side.",
+      "I love your gentle touch.",
+      "You know me better than anyone else does.",
+      "I love how we can turn any boring chore into a fun game.",
+      "Your voice is my favorite sound.",
+      "I love how selfless you are.",
+      "You have an amazing ability to calm my anxiety.",
+      "I love the way you kiss me.",
+      "You make me look forward to the future.",
+      "I love your strength, both inside and out.",
+      "You are my favorite text notification.",
+      "I love how you celebrate my small victories.",
+      "You make me feel completely understood.",
+      "I love your sense of style.",
+      "You are my favorite reason to smile.",
+      "I love how we have our own secret language and inside jokes.",
+      "You make the world a less scary place.",
+      "I love how hard you try to make me happy.",
+      "You are the best listener I have ever met.",
+      "I love the way you smell.",
+      "You are my favorite view in the world.",
+      "I love how you respect my boundaries.",
+      "You make me feel like I am home, no matter where we are.",
+      "I love your open mind and kind soul.",
+      "You are the sweetest part of my day.",
+      "I love how you never judge me for my mistakes.",
+      "You have a beautiful mind.",
+      "I love how you protect my heart.",
+      "You make me want to be the best version of myself for you.",
+      "I love how you give the best advice.",
+      "You make my heart skip a beat even after all this time.",
+      "I love how you hold me tight when I’m upset.",
+      "You are my favorite distraction.",
+      "I love how easy it is to talk to you about anything.",
+      "You make me feel so valued.",
+      "I love how you always find the silver lining.",
+      "You are my ultimate comfort zone.",
+      "I love how you always look out for my well-being.",
+      "You have a beautiful way of looking at life.",
+      "I love that I can completely trust you with my secrets.",
+      "You make me feel incredibly special.",
+      "I love how you can read my mind with just a look.",
+      "You are my anchor when things get crazy.",
+      "I love how you never give up on us.",
+      "You make my life infinitely better just by being in it.",
+      "I love how you appreciate the little things I do.",
+      "You are the best thing that ever happened to me.",
+      "I love how we balance each other out perfectly.",
+      "You have a smile that can melt away my worst days.",
+      "I love how you always make time for me.",
+      "You are my favorite thought.",
+      "I love how you respect my opinions.",
+      "You make me feel entirely secure in our relationship.",
+      "I love your warm and generous spirit.",
+      "You are my favorite person to do absolutely nothing with.",
+      "I love how you always keep your promises.",
+      "You make my heart overflow with happiness.",
+      "I love how you encourage me when I doubt myself.",
+      "You are my dream come true.",
+      "I love how you can make me blush so easily.",
+      "You make every single day feel like a gift.",
+      "I love the way you cuddle with me.",
+      "You are my partner in crime.",
+      "I love how you always try to understand my perspective.",
+      "You make me feel so deeply loved.",
+      "I love how your hand fits perfectly in mine.",
+      "You are my favorite hello and my hardest goodbye.",
+      "I love how you bring so much peace to my soul.",
+      "You make me believe in soulmates.",
+      "I love how you notice when something is bothering me.",
+      "You are my happily ever after.",
+      "I love how you love me for exactly who I am.",
+      "You make my life a beautiful adventure.",
+      "I love you for a thousand reasons I can't even put into words.",
+      "I love you for everything you are, everything you’ve been, and everything you’re yet to be.",
+      "I love you more every single day."
+    ];
+
+    let currentIndex = 0;
+    const reasonEl = document.getElementById('reason');
+    const btn = document.getElementById('nextBtn');
+
+    function showReason(index) {
+      reasonEl.textContent = reasons[index];
+    }
+
+    btn.addEventListener('click', () => {
+      currentIndex++;
+      if (currentIndex >= reasons.length) {
+        currentIndex = 0;
+      }
+      showReason(currentIndex);
+    });
+
+    // Show the first reason initially
+    showReason(currentIndex);
+  </script>
+</body>
+</html>
